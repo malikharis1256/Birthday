@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy Birthday Samia 🎂</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet"/>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #fff0f6 0%, #f0f4ff 50%, #fff8e1 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+      font-family: 'Poppins', sans-serif;
+      overflow-x: hidden;
+    }
+
+    canvas#confetti-canvas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    .cake-emoji {
+      font-size: 5rem;
+      animation: bounce 1.5s ease-in-out infinite;
+      margin-bottom: 0.5rem;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    h1.bday-title {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(2.4rem, 8vw, 4.2rem);
+      background: linear-gradient(90deg, #e91e8c, #9c27b0, #3f51b5);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-align: center;
+      line-height: 1.2;
+      margin-bottom: 0.5rem;
+    }
+
+    .subtitle {
+      font-size: 1rem;
+      color: #888;
+      text-align: center;
+      margin-bottom: 2rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    #confetti-btn {
+      background: linear-gradient(135deg, #e91e8c, #9c27b0);
+      color: white;
+      border: none;
+      padding: 1rem 2.5rem;
+      font-size: 1.1rem;
+      font-weight: 600;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 20px rgba(233, 30, 140, 0.35);
+      margin-bottom: 2.5rem;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    #confetti-btn:hover {
+      transform: scale(1.06);
+      box-shadow: 0 6px 28px rgba(233, 30, 140, 0.45);
+    }
+
+    #confetti-btn:active {
+      transform: scale(0.97);
+    }
+
+    .blessings {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      max-width: 700px;
+      width: 100%;
+    }
+
+    .blessing-card {
+      background: white;
+      border-radius: 16px;
+      padding: 1.2rem 1.4rem;
+      text-align: center;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.07);
+      transition: transform 0.2s;
+    }
+
+    .blessing-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .blessing-card .icon {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .blessing-card p {
+      font-size: 0.9rem;
+      color: #555;
+      line-height: 1.6;
+    }
+
+    .footer-msg {
+      margin-top: 2rem;
+      font-size: 0.85rem;
+      color: #bbb;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="confetti-canvas"></canvas>
+
+  <div class="cake-emoji">🎂</div>
+  <h1 class="bday-title">Happy Birthday<br>Samia! 🌸</h1>
+  <p class="subtitle">Aaj ka din sirf tumhara hai</p>
+
+  <button id="confetti-btn" onclick="launchConfetti()">🎉 Zara mujhay to dabao!</button>
+
+  <div class="blessings">
+    <div class="blessing-card">
+      <div class="icon">💖</div>
+      <p>Allah tumhari zindagi ko khushiyon aur mohabbat se bhar de — har din naya noor leke aaye.</p>
+    </div>
+    <div class="blessing-card">
+      <div class="icon">🌟</div>
+      <p>Har khwab jo tumne dekha hai, woh sach ho — aasman bhi tumhare hauslon ki taraf jhuke.</p>
+    </div>
+    <div class="blessing-card">
+      <div class="icon">🤲</div>
+      <p>Sehat, salamati aur kamyabi hamesha tumhare saath rahe — Allah tumhara hamesha haami o naasir ho.</p>
+    </div>
+    <div class="blessing-card">
+      <div class="icon">🌺</div>
+      <p>Jis tarah phool apni khushbu bikharte hain, tumhara wujood bhi har jagah mehek failaye.</p>
+    </div>
+    <div class="blessing-card">
+      <div class="icon">🎓</div>
+      <p>Ilm, aqal aur hikmat mein izzat milti rahe — har manzil pe kamyabi tumhara intezaar kare.</p>
+    </div>
+    <div class="blessing-card">
+      <div class="icon">🥰</div>
+      <p>Jo log tumse pyaar karte hain unka saath hamesha mile — aur tumhara dil hamesha itmaeenan mein rahe.</p>
+    </div>
+  </div>
+
+  <p class="footer-msg">With love, your bhai 💌</p>
+
+  <script>
+    function launchConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ['#e91e8c','#9c27b0','#3f51b5','#ff9800','#4caf50','#f44336','#00bcd4','#ffeb3b'];
+      const pieces = [];
+
+      for (let i = 0; i < 200; i++) {
+        pieces.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * -canvas.height,
+          w: Math.random() * 12 + 6,
+          h: Math.random() * 6 + 4,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rot: Math.random() * 360,
+          rotSpeed: (Math.random() - 0.5) * 6,
+          vx: (Math.random() - 0.5) * 3,
+          vy: Math.random() * 4 + 2,
+          alpha: 1
+        });
+      }
+
+      let frame;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let alive = false;
+        pieces.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.rotSpeed;
+          if (p.y > canvas.height * 0.8) p.alpha -= 0.02;
+          if (p.alpha > 0) alive = true;
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.alpha);
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot * Math.PI / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w/2, -p.h/2, p.w, p.h);
+          ctx.restore();
+        });
+        if (alive) frame = requestAnimationFrame(draw);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+
+      cancelAnimationFrame(frame);
+      draw();
+    }
+  </script>
+</body>
+</html>
